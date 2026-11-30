@@ -200,7 +200,7 @@ catalogs:
       version: 0.1.6
     '@statewalker/inline.core':
       specifier: ^0.4.0
-      version: 0.4.2
+      version: 0.4.3
     '@statewalker/inline.view.react':
       specifier: ^0.3.0
       version: 0.3.0
@@ -608,7 +608,7 @@ importers:
         version: 0.3.1(@types/json-schema@7.0.15)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))
       '@statewalker/inline.core':
         specifier: 'catalog:'
-        version: 0.4.2
+        version: 0.4.3
       '@statewalker/inline.view.react':
         specifier: 'catalog:'
         version: 0.3.0(@types/json-schema@7.0.15)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
@@ -810,7 +810,7 @@ importers:
         version: 0.4.3
       '@statewalker/inline.core':
         specifier: 'catalog:'
-        version: 0.4.2
+        version: 0.4.3
       '@statewalker/mime.core':
         specifier: 'catalog:'
         version: 0.7.0(@types/json-schema@7.0.15)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
@@ -895,7 +895,7 @@ importers:
         version: link:../chat-mini.chat
       '@statewalker/inline.core':
         specifier: 'catalog:'
-        version: 0.4.2
+        version: 0.4.3
       '@statewalker/inline.view.react':
         specifier: 'catalog:'
         version: 0.3.0(@types/json-schema@7.0.15)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
@@ -1459,7 +1459,7 @@ importers:
     dependencies:
       '@statewalker/inline.core':
         specifier: 'catalog:'
-        version: 0.4.2
+        version: 0.4.3
       '@statewalker/inline.view.react':
         specifier: 'catalog:'
         version: 0.3.0(@types/json-schema@7.0.15)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
@@ -5914,8 +5914,8 @@ packages:
   '@statewalker/indexer-vector@0.1.6':
     resolution: {integrity: sha512-/ZLcaeF4XnaJXy/+gMS/pRDk7AENMYZpjUJctLXJqS7mUP9tHIKuoUHqspxiXBLCGBAnHNeoviAW5TfvwBCF4A==}
 
-  '@statewalker/inline.core@0.4.2':
-    resolution: {integrity: sha512-OmxlVb40zfmzkNQhWqckqZyGtMMebqVEoca12GI70KcHwcAnYtJxD3Jtp1kK0mZbDJEpR4JCeWQe7x57t+lcDQ==}
+  '@statewalker/inline.core@0.4.3':
+    resolution: {integrity: sha512-vFVq0OhOlMUbpvfB7f40VEhoklKCLP1tv8B7Vs2dIvyM1siv2V4nuHNWYKO4Nm1HjqFPTnlVg8ALcClEPrhRjw==}
 
   '@statewalker/inline.view.react@0.3.0':
     resolution: {integrity: sha512-QbeERzIQYm07PmlIkRX/uWxDkX4PqStPAfIaa53RllXox1Km84l0deahI3kRdysirNcoh8UxFLtzOVzQqrsAVQ==}
@@ -7045,8 +7045,8 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  baseline-browser-mapping@2.11.40:
-    resolution: {integrity: sha512-WJhaQ3kW5+5BpOduI64ewvykhCyK/IHHG5jCIzivmW2nkYPRowUjs0DbBXY4CAr1LLrN7QEzZGL9727aXH9sJA==}
+  baseline-browser-mapping@2.11.41:
+    resolution: {integrity: sha512-yjL/sZCpbpL0ocwmrUe1YFUelyMcifcByF4UYCBDyubFXQRs3lUjo9VoPKdjoFFhmzLAAGNJb1GBBCQJ6B4eyg==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -15740,14 +15740,14 @@ snapshots:
     dependencies:
       '@statewalker/indexer-api': 0.1.5
 
-  '@statewalker/inline.core@0.4.2':
+  '@statewalker/inline.core@0.4.3':
     dependencies:
       '@statewalker/shared-registry': 0.1.4
       '@statewalker/shared-slots': 0.2.6
 
   '@statewalker/inline.view.react@0.3.0(@types/json-schema@7.0.15)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)':
     dependencies:
-      '@statewalker/inline.core': 0.4.2
+      '@statewalker/inline.core': 0.4.3
       '@statewalker/mime.core': 0.7.0(@types/json-schema@7.0.15)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
       '@statewalker/shared-commands': 0.2.6(@types/json-schema@7.0.15)(zod-to-json-schema@3.25.2(zod@4.6.7))(zod@4.6.7)
       '@statewalker/shared-registry': 0.1.4
@@ -17226,7 +17226,7 @@ snapshots:
 
   baseline-browser-mapping@2.11.27: {}
 
-  baseline-browser-mapping@2.11.40:
+  baseline-browser-mapping@2.11.41:
     optional: true
 
   bidi-js@1.1.0:
@@ -17293,7 +17293,7 @@ snapshots:
 
   browserslist@4.29.6:
     dependencies:
-      baseline-browser-mapping: 2.11.40
+      baseline-browser-mapping: 2.11.41
       caniuse-lite: 1.0.30001829
       electron-to-chromium: 1.5.495
       node-releases: 2.0.66
