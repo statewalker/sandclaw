@@ -188,16 +188,16 @@ catalogs:
       version: 0.6.0
     '@statewalker/indexer-api':
       specifier: ^0.1.5
-      version: 0.1.5
+      version: 0.1.6
     '@statewalker/indexer-fulltext':
       specifier: ^0.1.6
-      version: 0.1.6
+      version: 0.1.7
     '@statewalker/indexer-mem-flexsearch':
       specifier: ^0.5.0
-      version: 0.5.0
+      version: 0.5.1
     '@statewalker/indexer-vector':
       specifier: ^0.1.6
-      version: 0.1.6
+      version: 0.1.7
     '@statewalker/inline.core':
       specifier: ^0.4.0
       version: 0.4.3
@@ -1645,16 +1645,16 @@ importers:
         version: 0.38.2
       '@statewalker/indexer-api':
         specifier: 'catalog:'
-        version: 0.1.5
+        version: 0.1.6
       '@statewalker/indexer-fulltext':
         specifier: 'catalog:'
-        version: 0.1.6
+        version: 0.1.7
       '@statewalker/indexer-mem-flexsearch':
         specifier: 'catalog:'
-        version: 0.5.0
+        version: 0.5.1
       '@statewalker/indexer-vector':
         specifier: 'catalog:'
-        version: 0.1.6
+        version: 0.1.7
       '@statewalker/shared-adapters':
         specifier: 'catalog:'
         version: 0.1.4
@@ -5926,26 +5926,26 @@ packages:
   '@statewalker/httpeers-share@0.6.0':
     resolution: {integrity: sha512-CyR2YujVljp1Dos1dI9MWAuf5ZuE4Gzo7onz0JG1DE2LZg5PBC6W8j55c7Z92DoCygziCy+rVwiXO1q6A8Nejg==}
 
-  '@statewalker/indexer-api@0.1.5':
-    resolution: {integrity: sha512-tHI2TUYhr9DssFC3C7EWLP4ZDk1NSoK5nEwM8XJJx+yIKZN5Rrp3KmwRvqO9dN9OimhfjE/hkj/Y3deEZvL7Uw==}
+  '@statewalker/indexer-api@0.1.6':
+    resolution: {integrity: sha512-GngMuOd9h7DF/Zo3BTTyjQ+7mp6SPsZmYzGMya921FlqEZdWcdxYSmJ98PWzKGICTUgE8CwQ/BdQyFNhmn+VqQ==}
 
-  '@statewalker/indexer-core@0.4.0':
-    resolution: {integrity: sha512-aoacO9/wMGBCCQFA0ZHBxQVBCIRLOaHh50BWlWm9w5JhCvKiZLEvlWlLGLSJ5I0yuQvUxzFAspINScTO3zkcHw==}
+  '@statewalker/indexer-core@0.4.1':
+    resolution: {integrity: sha512-vPCHe2qxcwIFKRrxd5k6bUl1Q9SnZyRvSp7dmEPsG9KFyZOwP5lma+xTXcNd5KiDFiQbHJNxLPNZ8P5iSKF3Aw==}
 
-  '@statewalker/indexer-fulltext@0.1.6':
-    resolution: {integrity: sha512-zDLvig3WLax7QcMzHAVXpfqPFo+QrTo5SZLLwUk5BG4j/pRcGMURmRcF6seYPnzonyOq0ddof3MOnmFiIhCIbg==}
+  '@statewalker/indexer-fulltext@0.1.7':
+    resolution: {integrity: sha512-dLcR2lL06/Zl8Gl/kmM65fNffbtX5YMuwvgyaOo79sGpvNK3+8buA/oF1rMvOOA0iWUTbNdvIQ2tUduqeRdI9g==}
 
-  '@statewalker/indexer-mem-flexsearch@0.5.0':
-    resolution: {integrity: sha512-i0iel+evZ7K0z3u3WZFO7ERonOMnRetnKUp5h2JglXh+tpZENtJu3nOFFtdSKz43anozquxxUyh5Q3nXHRxXvg==}
+  '@statewalker/indexer-mem-flexsearch@0.5.1':
+    resolution: {integrity: sha512-dpEZjT8fLdJbWXPk132NaCUTpCx1jRwhHbr/5EY9hY2zHaT9hePR7rM6DvMFA5VKPxCfdaalhwNtJ+N0De/cRg==}
 
-  '@statewalker/indexer-mem@0.5.0':
-    resolution: {integrity: sha512-QuWgtLqq37tyVEEnPh8Vmz6+swQFQWnqXDrSBSw3YFBAD1M8Y7efmmpDOSeLQ7IwiaxTeH0OL3lWbSaDyCVGLA==}
+  '@statewalker/indexer-mem@0.5.1':
+    resolution: {integrity: sha512-kiV3OwDht261Fb53MAjAYgoUHhPJRw7RSC3lUOUw2Lwf49Lnj5WV3kxhaGBirvhMEPjUvTZiYoT7rY6R2r0uHA==}
 
-  '@statewalker/indexer-ngram@0.2.0':
-    resolution: {integrity: sha512-ZoKbhaWZNqt4INvts2liM9dAx4WuxijU880AHTMVJzDJcmFHQU0X9+MiPWRjKDYX6jnm/OiENBHQNOwXn6oPlQ==}
+  '@statewalker/indexer-ngram@0.2.1':
+    resolution: {integrity: sha512-IhnM5rGEsawj3Kv5AwpvFbN8lvL9aLeDiewNRvLix6C068BR3lpkmSxPu6ZzEcFYHVe9S+zEazB3rFk6PB7Fpg==}
 
-  '@statewalker/indexer-vector@0.1.6':
-    resolution: {integrity: sha512-/ZLcaeF4XnaJXy/+gMS/pRDk7AENMYZpjUJctLXJqS7mUP9tHIKuoUHqspxiXBLCGBAnHNeoviAW5TfvwBCF4A==}
+  '@statewalker/indexer-vector@0.1.7':
+    resolution: {integrity: sha512-4mE2AQAy4yHaOD1htom3S0GKjfGCrIcUxbPM0M5KLfRcDRKfR6/3HJTyGnMh7Cj/1jN6CGZW67CDGjFaSlGfCg==}
 
   '@statewalker/inline.core@0.4.3':
     resolution: {integrity: sha512-vFVq0OhOlMUbpvfB7f40VEhoklKCLP1tv8B7Vs2dIvyM1siv2V4nuHNWYKO4Nm1HjqFPTnlVg8ALcClEPrhRjw==}
@@ -15784,43 +15784,43 @@ snapshots:
       - react-native-webrtc
       - utf-8-validate
 
-  '@statewalker/indexer-api@0.1.5': {}
+  '@statewalker/indexer-api@0.1.6': {}
 
-  '@statewalker/indexer-core@0.4.0':
+  '@statewalker/indexer-core@0.4.1':
     dependencies:
       '@statewalker/db-sqlite-index': 0.1.4
-      '@statewalker/indexer-api': 0.1.5
-      '@statewalker/indexer-fulltext': 0.1.6
-      '@statewalker/indexer-ngram': 0.2.0
-      '@statewalker/indexer-vector': 0.1.6
+      '@statewalker/indexer-api': 0.1.6
+      '@statewalker/indexer-fulltext': 0.1.7
+      '@statewalker/indexer-ngram': 0.2.1
+      '@statewalker/indexer-vector': 0.1.7
 
-  '@statewalker/indexer-fulltext@0.1.6':
+  '@statewalker/indexer-fulltext@0.1.7':
     dependencies:
-      '@statewalker/indexer-api': 0.1.5
+      '@statewalker/indexer-api': 0.1.6
 
-  '@statewalker/indexer-mem-flexsearch@0.5.0':
+  '@statewalker/indexer-mem-flexsearch@0.5.1':
     dependencies:
-      '@statewalker/indexer-api': 0.1.5
-      '@statewalker/indexer-core': 0.4.0
-      '@statewalker/indexer-fulltext': 0.1.6
-      '@statewalker/indexer-mem': 0.5.0
+      '@statewalker/indexer-api': 0.1.6
+      '@statewalker/indexer-core': 0.4.1
+      '@statewalker/indexer-fulltext': 0.1.7
+      '@statewalker/indexer-mem': 0.5.1
       flexsearch: 0.8.212
 
-  '@statewalker/indexer-mem@0.5.0':
+  '@statewalker/indexer-mem@0.5.1':
     dependencies:
-      '@statewalker/indexer-api': 0.1.5
-      '@statewalker/indexer-core': 0.4.0
-      '@statewalker/indexer-fulltext': 0.1.6
-      '@statewalker/indexer-vector': 0.1.6
+      '@statewalker/indexer-api': 0.1.6
+      '@statewalker/indexer-core': 0.4.1
+      '@statewalker/indexer-fulltext': 0.1.7
+      '@statewalker/indexer-vector': 0.1.7
       '@uwdata/flechette': 2.5.0
 
-  '@statewalker/indexer-ngram@0.2.0':
+  '@statewalker/indexer-ngram@0.2.1':
     dependencies:
-      '@statewalker/indexer-api': 0.1.5
+      '@statewalker/indexer-api': 0.1.6
 
-  '@statewalker/indexer-vector@0.1.6':
+  '@statewalker/indexer-vector@0.1.7':
     dependencies:
-      '@statewalker/indexer-api': 0.1.5
+      '@statewalker/indexer-api': 0.1.6
 
   '@statewalker/inline.core@0.4.3':
     dependencies:
