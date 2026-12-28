@@ -6881,8 +6881,8 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  adm-zip@0.6.1:
-    resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
+  adm-zip@0.6.3:
+    resolution: {integrity: sha512-f3vcU7RXMwe4j+wyQuFDukdS7intYeaFXfvMf5SfnxjwCmCt3QafEGvrsQvOcyK9SWPyJGXlib4NzxMPKNa1Bg==}
     engines: {node: '>=14.0'}
 
   agent-base@7.1.4:
@@ -17060,7 +17060,7 @@ snapshots:
 
   acorn@8.19.2: {}
 
-  adm-zip@0.6.1: {}
+  adm-zip@0.6.3: {}
 
   agent-base@7.1.4:
     optional: true
@@ -19882,7 +19882,7 @@ snapshots:
 
   onnxruntime-node@1.30.0:
     dependencies:
-      adm-zip: 0.6.1
+      adm-zip: 0.6.3
       global-agent: 4.1.11
       onnxruntime-common: 1.30.0
 
