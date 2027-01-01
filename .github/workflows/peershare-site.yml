@@ -3,18 +3,13 @@ name: PeerShare site
 # Publishes the PeerShare page to https://peershare.httpeers.net (decision 2.8) with
 # statewalker/statewalker-ci's publish-site.yml: the files go to httpeers' `sites` bucket under that
 # name, and the sites host serves them at once. `build:site` writes the page, `peershare.json`
-# (the relay's addresses, read from its own document, and the session zone *.s.httpeers.net, whose shell is published by hand: see the app's README) and
+# (the relay's addresses, read from its own document, and the session zone *.s.httpeers.net, whose shell peershare-session-shell.yml publishes) and
 # `.site/config.json` (`spa: true`, so /peer-share/invite is the page too). The UI gallery
 # (apps/peershare.share-react/gallery: the usage scenarios, screen by screen) goes under /ui/,
 # and the help site (apps/peershare.help, Astro: usage, architecture, why it is safe) under /help/.
 #
-# Needs the HTTPEERS_S3_ACCESS_KEY_ID and HTTPEERS_S3_SECRET_ACCESS_KEY repository secrets: a
-# RustFS user that may write only the peershare.httpeers.net, s.httpeers.net and
-# peershare-demo.httpeers.net prefixes of the bucket, made and stored by statewalker/cellb.dev's site/scripts/setup-publish-secrets.sh
-# (REPO=statewalker/sandclaw SITE_USER=peershare-site SITE_DOMAIN=peershare.httpeers.net
-# SITE_DOMAINS="peershare.httpeers.net s.httpeers.net peershare-demo.httpeers.net"; the last
-# is the example site's, peershare-demo-site.yml: re-running without it takes it away). They are the names cellb.dev uses;
-# publish-site.yml calls them SITES_S3_*, so they are passed explicitly below.
+# Keys: the SITES_S3_* secrets of the GitHub environment `site-publish`, named by the repository
+# variable SITES_TARGETS (apps/peershare.app/README.md, "The publishing key").
 
 on:
   push:
@@ -47,6 +42,4 @@ jobs:
         mkdir -p apps/peershare.app/site/peershare.httpeers.net/help
         cp -R apps/peershare.help/dist/. apps/peershare.app/site/peershare.httpeers.net/help/
       path: apps/peershare.app/site/peershare.httpeers.net
-    secrets:
-      SITES_S3_ACCESS_KEY_ID: ${{ secrets.HTTPEERS_S3_ACCESS_KEY_ID }}
-      SITES_S3_SECRET_ACCESS_KEY: ${{ secrets.HTTPEERS_S3_SECRET_ACCESS_KEY }}
+    secrets: inherit

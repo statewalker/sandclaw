@@ -1,0 +1,34 @@
+name: PeerShare session shell
+
+# Publishes PeerShare's session shell to s.httpeers.net, which every *.s.httpeers.net reads, with
+# statewalker/statewalker-ci's publish-site.yml: the pages after the files they name, old files
+# removed last.
+#
+# STARTED BY HAND, never by a merge: a publish changes every open session's origin at once.
+# Keys: as peershare-site.yml.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: statewalker/statewalker-ci/.github/workflows/ci.yml@main
+
+  shell:
+    needs: ci
+    if: github.ref == 'refs/heads/main'
+    uses: statewalker/statewalker-ci/.github/workflows/publish-site.yml@main
+    with:
+      domain: s.httpeers.net
+      # RELAY_ADDRS is only written to srv/config, which is not published.
+      build: |
+        pnpm --filter "@statewalker/peershare.app^..." run --if-present build
+        cd apps/peershare.app
+        SESSION_ZONE=s.httpeers.net PARENT_ZONE=httpeers.net RELAY_ADDRS=unused node deploy/build.mjs
+        mkdir -p deploy/srv/shell/.site
+        echo '{ "notFound": "/index.html" }' > deploy/srv/shell/.site/config.json
+      path: apps/peershare.app/deploy/srv/shell
+    secrets: inherit
