@@ -23,6 +23,8 @@ jobs:
     uses: statewalker/statewalker-ci/.github/workflows/publish-site.yml@main
     with:
       domain: s.httpeers.net
+      # The bare name has no address, only the names below it.
+      check-host: publish-check.s.httpeers.net
       # RELAY_ADDRS is only written to srv/config, which is not published.
       build: |
         pnpm --filter "@statewalker/peershare.app^..." run --if-present build
