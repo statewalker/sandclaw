@@ -134,34 +134,12 @@ bucket under the prefix `peershare-demo.httpeers.net`. The sites host serves the
 once, and the wildcard DNS and certificate for `*.httpeers.net` cover the name, so there is no DNS
 or certificate step.
 
-It uses the same two repository secrets as the PeerShare site, `HTTPEERS_S3_ACCESS_KEY_ID` and
-`HTTPEERS_S3_SECRET_ACCESS_KEY`. They hold a RustFS user, `peershare-site`, whose policy lets it
-write only the prefixes it is given. That user must be given the demo's prefix too; until then
-the publish fails with "is a file not a directory". This is a one-time step:
+It uses the same key as the PeerShare site (below, "The publishing key").
 
-1. On a computer with ssh access to the httpeers server, Docker, `openssl` and `gh` (logged in
-   with admin rights on statewalker/sandclaw), check out statewalker/cellb.dev and run:
-
-   ```sh
-   REPO=statewalker/sandclaw \
-   SITE_USER=peershare-site \
-   SITE_DOMAIN=peershare.httpeers.net \
-   SITE_DOMAINS="peershare.httpeers.net s.httpeers.net peershare-demo.httpeers.net" \
-     site/scripts/setup-publish-secrets.sh
-   ```
-
-   The script reads RustFS's root key over ssh and uses it only on the server. It then:
-   - rewrites the `peershare-site` policy for these three prefixes;
-   - gives the user a new secret key and checks it can write under
-     `peershare.httpeers.net/.site/`, a path that is never served;
-   - stores the new pair in both repository secrets.
-
-   The old key stops working at once, so the PeerShare site picks up the new one too.
-   Always pass all three domains: a domain left out of `SITE_DOMAINS` loses its write access.
-2. Publish without waiting for a change: run the **PeerShare example site** workflow from the
+1. Publish without waiting for a change: run the **PeerShare example site** workflow from the
    Actions tab, or run `gh workflow run peershare-demo-site.yml -R statewalker/sandclaw --ref main`.
    Its last step fails unless `https://peershare-demo.httpeers.net/` answers.
-3. Check that the CORS headers come back for the PeerShare page and not for other origins:
+2. Check that the CORS headers come back for the PeerShare page and not for other origins:
 
    ```sh
    curl -sI -H 'Origin: https://peershare.httpeers.net' https://peershare-demo.httpeers.net/data/status.json
@@ -209,8 +187,9 @@ Serve `dist/` with every route falling back to `index.html`, and `/peershare.jso
 
 ```sh
 pnpm build:site            # site/peershare.httpeers.net/: the page, peershare.json, proxy/, .site/config.json
-rclone sync site/peershare.httpeers.net httpeers:sites/peershare.httpeers.net
 ```
+
+`.github/workflows/peershare-site.yml` builds it and publishes it from `main`.
 
 `build:site` reads the relay's addresses from its own document
 (`https://relay.httpeers.net/.well-known/httpeers-relay.json`), points sessions at
@@ -240,14 +219,17 @@ Sessions live on `*.s.httpeers.net`, not on httpeers' shared `*.p.httpeers.net`.
 injects `/_shell/ws-shim.js` into every page a Service returns, and only this app's shell
 (`src/vendor/session-shell`, built with the shim by `deploy/build.mjs`) has that file; the
 shared shell on `*.p` does not, and there every shared app's WebSocket fails while its page
-loads fine. Publish the shell to the `s.httpeers.net` prefix (relay.html last, as below):
+loads fine. The `PeerShare session shell` workflow publishes it to `s.httpeers.net`, started by hand.
+
+### The publishing key
+
+The three workflows publish with the `SITES_S3_*` secrets of the GitHub environment `site-publish`,
+which the repository variable `SITES_TARGETS` names. statewalker-root's `tools/site-keys.mjs` makes
+the key, or makes it again. Name every host: the run replaces the key and what it may write.
 
 ```sh
-SESSION_ZONE=s.httpeers.net PARENT_ZONE=httpeers.net RELAY_ADDRS=<relay multiaddr> node deploy/build.mjs
-cd deploy/srv/shell && mkdir -p .site && echo '{ "notFound": "/index.html" }' > .site/config.json
-rclone copy _shell <remote>:sites/s.httpeers.net/_shell
-rclone copy . <remote>:sites/s.httpeers.net --exclude relay.html --exclude "_shell/**"
-rclone copy relay.html <remote>:sites/s.httpeers.net
+node tools/site-keys.mjs statewalker/sandclaw --ssh <user@server> --domain peershare.httpeers.net \
+  --domain peershare-demo.httpeers.net --domain s.httpeers.net
 ```
 
 Either shell accepts parent pages on `*.httpeers.net` only, which is why the page is
